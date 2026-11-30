@@ -15,6 +15,21 @@ A pod is an isolated workspace for an application environment. Resources, revisi
 
 Use separate pods when workloads require independent ownership, access policies, image namespaces, or deployment histories. API key policies can grant access to individual pods or to all pods available to the key owner.
 
+## Share a pod
+
+The pod owner can invite another Brainpod user from the pod settings:
+
+1. Select **Invite user**.
+2. Enter the person's Brainpod email address.
+3. Send the invite.
+4. Copy and share the generated invite link when needed.
+
+A pending invite remains visible in the pod settings and can be revoked before acceptance.
+
+The invitee receives the request in **Notifications** in the top-left account menu. New invitations open the inbox automatically and can be accepted there. The direct invite link opens the same acceptance flow. After acceptance, the pod appears in the user's dashboard.
+
+Pod membership grants access to the pod. Keep application-level authorization separate for users of the deployed application.
+
 ## Resources
 
 A resource is a declarative definition of infrastructure managed by Brainpod. The current public API supports:
