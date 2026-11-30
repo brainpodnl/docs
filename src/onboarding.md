@@ -20,6 +20,8 @@ Onboarding has four steps:
 3. **Payment method**
 4. **Create your first pod**
 
+Brainpod creates a personal Tenant and personal billing account for you. The billing details and payment method belong to that account, and your first pod is created in the personal Tenant.
+
 After these steps are completed, Brainpod marks your account as onboarded and sends you to the dashboard.
 
 ## Why This Is Required
@@ -63,6 +65,8 @@ See [API Keys](api-keys.md) for policy details, [Container Registry](registry.md
 
 ## Next Steps
 
+- [Tenants and Pod access](organizations.md): Organize Pods and invite members
+- [Billing accounts](billing-accounts.md): Share and assign billing
 - [Getting Started](getting-started.md): Deploy your first app and route
 - [API Keys](api-keys.md): Manage policy-based user keys
 - [Container Registry](registry.md): Push your own images
