@@ -60,7 +60,9 @@ Open the PostgresDB resource and choose **Open console** to work with the deploy
 
 Opening a table prepares and runs a quoted `SELECT` query. Use the row-limit selector to request 50 to 1,000 rows. Multi-statement queries show a result switcher. Queries use the database application user and can write data when that user has permission, so review statements before running them. The connection opens with the page and closes when you leave; use **Reconnect** if the session ends.
 
-The browser console is available for PostgreSQL only. Use a [database tunnel](../database-tunnels.md) for PostgreSQL clients on your computer and for other database engines.
+Use **New table** and the actions under **Structure** to prepare schema changes. In **Data**, tables with a supported primary key allow staged cell edits, inserted rows, and deleted rows. Review the generated SQL before saving. See [Browser database console](../database-console.md) for editing limits and connection behavior.
+
+Use a [database tunnel](../database-tunnels.md) for PostgreSQL clients on your computer.
 
 ## Back up and restore
 

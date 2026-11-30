@@ -52,6 +52,10 @@ In your app's environment variable configuration, you would set it up like this:
 
 Resource details show the hostname as **Internal DNS**. Prefer `${cache.host}` or `${cache.uri}` over hardcoding it. See [Private networking](apps.md#private-networking) for DNS scope and redeployment requirements; use a database tunnel for access from your computer.
 
+## Work in the browser console
+
+Open the deployed Valkey resource and choose **Open console**. Use **Browser** to search keys and inspect strings, hashes, lists, sets, sorted sets, and streams. Use **Console** to run supported Valkey commands. The browser uses logical database 0 and blocks commands that take over the connection or change server configuration. See [Browser database console](../database-console.md) for command and display limits.
+
 ## Use the CLI
 
 Inspect the schema and exported variables before creating the resource:

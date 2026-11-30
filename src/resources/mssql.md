@@ -44,6 +44,10 @@ The connection string uses the `sqlserver://` scheme with encryption enabled.
 
 Resource details show the hostname as **Internal DNS**. Prefer `${db.host}` or `${db.uri}` over hardcoding it. The hostname resolves only inside its owning pod. See [Private networking](apps.md#private-networking) for DNS scope and redeployment requirements; use a database tunnel for access from your computer.
 
+## Work in the browser console
+
+Open the deployed SQL Server resource and choose **Open console** to browse schemas, tables, views, functions, and procedures or run T-SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. SQL Server results do not include `PRINT` notices or row counts for statements without result rows. See [Browser database console](../database-console.md) for editing limits and connection behavior.
+
 ## Use the CLI
 
 Inspect the live MSSQL schema before preparing the resource document:
