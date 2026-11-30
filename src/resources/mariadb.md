@@ -54,6 +54,10 @@ In your app's environment variable configuration, you would set it up like this:
 
 Resource details show the hostname as **Internal DNS**. Prefer `${db.host}` or `${db.uri}` over hardcoding it. See [Private networking](apps.md#private-networking) for DNS scope and redeployment requirements; use a database tunnel for access from your computer.
 
+## Work in the browser console
+
+Open the deployed MariaDB resource and choose **Open console** to browse databases, tables, views, functions, and procedures or run SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. See [Browser database console](../database-console.md) for editing limits and connection behavior.
+
 ## Back up and restore
 
 Use the resource's **Backups** tab to select or create Pod-scoped Bucket storage, deploy that storage choice, run an on-demand backup, and review restore history. See [Database backups](../database-backups.md) for the complete workflow and restore warnings.
