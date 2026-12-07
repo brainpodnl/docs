@@ -12,7 +12,7 @@ The browser database console lets you work with a deployed PostgresDB, MariaDB, 
 ## Open a database console
 
 1. Open a deployed database resource.
-2. Select **Open console**.
+2. Select **Query database**.
 3. Wait for the connection status to become ready.
 4. Use the explorer or enter a query or command.
 5. Review the result before running any write operation.
