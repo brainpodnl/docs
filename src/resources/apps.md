@@ -2,8 +2,8 @@
 order: 1
 hide_menu: false
 metas:
-  description: "Deploy Brainpod Apps with private TCP ports, pod-scoped DNS, startup command overrides, environment variables, and persistent mounts."
-  keywords: ["Brainpod app", "container deployment", "environment variables", "instance type", "scaling", "Docker container"]
+  description: "Deploy Brainpod Apps with controlled rollout behavior, private TCP ports, pod-scoped DNS, startup overrides, environment variables, and persistent mounts."
+  keywords: ["Brainpod app", "container deployment", "replace on deploy", "rollout policy", "environment variables", "instance type", "scaling", "Docker container"]
 ---
 # Apps
 
@@ -27,6 +27,32 @@ Apps need a few key pieces of information:
 ## What Happens When You Deploy
 
 When you deploy an app revision, we start your instances with the container image you specified and automatically restart them if they fail.
+
+## Choose rollout behavior
+
+Apps use a rolling update by default. Brainpod starts the replacement and waits for it to become ready before stopping the old replica. A single-replica App can briefly run both versions during this rollout.
+
+Enable **Replace on deploy** when the old and new versions must never overlap:
+
+1. Open the App editor.
+2. Set **Replicas** to `1`.
+3. Enable **Replace on deploy**.
+4. Save and deploy the revision.
+
+Brainpod stops the old replica before starting the replacement. This prevents overlap but makes the App unavailable while the new replica starts. Existing Apps keep the default rollout unless you enable this option.
+
+Apps with a Disk mount already use replacement because they can run only one replica. Enabling **Replace on deploy** keeps that behavior if you later remove the Disk.
+
+In a resource document, set the v1alpha2 App's rollout policy explicitly:
+
+```json
+{
+  "replicas": 1,
+  "rolloutPolicy": "replace"
+}
+```
+
+Omit `rolloutPolicy` or use `"default"` for the normal rollout.
 
 ## Advanced Configuration
 
