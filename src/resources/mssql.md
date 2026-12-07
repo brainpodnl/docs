@@ -46,7 +46,7 @@ Resource details show the hostname as **Internal DNS**. Prefer `${db.host}` or `
 
 ## Work in the browser console
 
-Open the deployed SQL Server resource and choose **Open console** to browse schemas, tables, views, functions, and procedures or run T-SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. SQL Server results do not include `PRINT` notices or row counts for statements without result rows. See [Browser database console](../database-console.md) for editing limits and connection behavior.
+Open the deployed SQL Server resource and choose **Query database** to browse schemas, tables, views, functions, and procedures or run T-SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. SQL Server results do not include `PRINT` notices or row counts for statements without result rows. See [Browser database console](../database-console.md) for editing limits and connection behavior.
 
 ## Use the CLI
 
