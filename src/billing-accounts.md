@@ -13,7 +13,9 @@ A billing account is independent of a Tenant. One account can pay for multiple T
 
 ## Personal billing account
 
-Brainpod creates a personal billing account during sign-up and assigns it to your personal Tenant. Additional billing accounts can be shared with finance or operations teams without granting them access to application resources.
+For a direct sign-up, Brainpod creates a personal billing account and assigns it to the personal Tenant. Additional billing accounts can be shared with finance or operations teams without granting them access to application resources.
+
+A personal Tenant converted to an organization keeps its billing account. Brainpod does not create another personal account after conversion.
 
 ## Billing account roles
 
@@ -33,6 +35,8 @@ You can assign a billing account when both conditions are true:
 - you have any role on the billing account.
 
 Open the Tenant's **Billing** page and choose an eligible account. The selected account pays the Tenant's platform fee and usage for all its Pods from that point forward. Earlier usage remains with the account that was assigned when the usage occurred.
+
+The same page shows the paying account's setup, usage, credits, Tenants, invoices, and members according to your account role. Owners and managers can manage the account inline. Members see account details without management controls. A Tenant administrator without a role on the paying account sees which account pays but cannot open its private billing details.
 
 A Tenant without a billing account cannot create Pods. Its existing Pods are paused until an eligible account is assigned.
 
