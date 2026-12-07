@@ -7,7 +7,7 @@ metas:
 ---
 # Custom domains
 
-Every Brainpod Route receives a unique hostname under `*.route.brainpod.io`. Add a custom domain when you want to serve the same Route through a domain you own.
+Every Brainpod Route receives a unique hostname under `*.route.brainpod.io` or `*.edge.brainpod.io`, depending on its delivery mode. Add a custom domain when you want to serve the same Route through a domain you own.
 
 Brainpod provisions and renews TLS certificates for both generated hostnames and custom domains. The Domains page shows each domain's DNS, certificate, and deployed-Route state.
 
@@ -21,17 +21,17 @@ Brainpod provisions and renews TLS certificates for both generated hostnames and
 6. Complete the DNS instructions shown on the Domains page.
 7. Deploy the draft.
 
-DNS and certificate preparation can finish before the Route is deployed. Traffic starts after the DNS and TLS states are ready and a deployed Route contains the domain.
+For a standard Route, DNS and certificate preparation can finish before deployment. For an Edge Route, CNAME verification and certificate issuance start after deployment. Traffic starts after the DNS and TLS states are ready and a deployed Route contains the domain.
 
 ## Connect with external DNS
 
 External DNS keeps the zone at your current provider. Add the CNAME target shown on the Domains page:
 
 ```text
-www.example.com.  CNAME  generated-host.route.brainpod.io.
+www.example.com.  CNAME  <generated-route-hostname>.
 ```
 
-Use only the hostname as the target, without `https://` or a path. Remove conflicting A, AAAA, CNAME, forwarding, or redirect records at that exact name. Keep unrelated records, especially mail and verification records.
+Use the exact target shown on the Domains page: `*.route.brainpod.io` for standard delivery or `*.edge.brainpod.io` for Brainpod Edge. Enter only the hostname, without `https://` or a path. Remove conflicting A, AAAA, CNAME, forwarding, or redirect records at that exact name. Keep unrelated records, especially mail and verification records.
 
 Some providers proxy CNAME traffic by default. Disable that proxy while Brainpod verifies DNS and provisions HTTPS.
 
@@ -56,6 +56,7 @@ Each domain receives its own status and TLS certificate. A domain may use extern
 - **Waiting for DNS**: confirm the exact CNAME target or both Brainpod nameservers at the authoritative provider.
 - **DNSSEC warning**: remove the parent DS record and wait for its TTL before switching to Brainpod DNS.
 - **Missing mail or service records**: add the records to the DnsZone and deploy before changing nameservers.
+- **Waiting for HTTPS**: confirm that the draft containing the domain is deployed. Edge certificate issuance starts only after deployment.
 - **HTTPS ready, traffic waiting**: deploy the draft that contains the domain and Route.
 - **External DNS at the root fails**: use provider flattening, a supported ALIAS record, a subdomain, or Brainpod DNS.
 
