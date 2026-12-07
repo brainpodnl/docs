@@ -45,6 +45,19 @@ Because Brainpod becomes authoritative for the zone, include every record that m
 
 See [DNS zones](resources/dns-zones.md) for the complete migration, record-management, DNSSEC, and removal workflow.
 
+## Move a domain to another Route
+
+A custom domain can move between Routes in one deployment:
+
+1. Remove the domain from its current Route in the draft.
+2. Add the same domain to the target Route in that draft.
+3. Review both Route changes.
+4. Deploy the draft once.
+
+Brainpod transfers the domain when the new revision becomes active. You do not need to wait for the old Route to finish cleanup before assigning the domain to the target Route. The DNS record keeps pointing at the target shown on the Domains page; update it when the target changes between standard and Edge delivery.
+
+A domain may appear on only one Route in a revision. If the deployment reports a duplicate claim, remove it from the other Route in the same draft and deploy again.
+
 ## Multiple domains
 
 A Route can contain multiple custom domains. Add and connect each domain from the Domains page. All domains use the same Route rules, including any per-rule Brainpod login requirement.
