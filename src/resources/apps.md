@@ -28,6 +28,12 @@ Apps need a few key pieces of information:
 
 When you deploy an app revision, we start your instances with the container image you specified and automatically restart them if they fail.
 
+## Restart an App
+
+Open the App resource and select **Restart app** to queue a restart task. The action does not change the App resource or its draft configuration.
+
+The action is unavailable while another operation holds the resource lock. Wait for the current operation to finish, then try again. The side panel shows this reason next to the disabled action.
+
 ## Advanced Configuration
 
 Expand **Advanced settings** in the app editor to configure startup commands, internal ports, lifecycle, runtime identity, readiness checks, and mounts. Opening one section closes the previous section without clearing its fields.
