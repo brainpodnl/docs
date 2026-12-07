@@ -54,7 +54,7 @@ Resource details show the hostname as **Internal DNS**. Prefer `${cache.host}` o
 
 ## Work in the browser console
 
-Open the deployed Valkey resource and choose **Open console**. Use **Browser** to search keys and inspect strings, hashes, lists, sets, sorted sets, and streams. Use **Console** to run supported Valkey commands. The browser uses logical database 0 and blocks commands that take over the connection or change server configuration. See [Browser database console](../database-console.md) for command and display limits.
+Open the deployed Valkey resource and choose **Query database**. Use **Browser** to search keys and inspect strings, hashes, lists, sets, sorted sets, and streams. Use **Console** to run supported Valkey commands. The browser uses logical database 0 and blocks commands that take over the connection or change server configuration. See [Browser database console](../database-console.md) for command and display limits.
 
 ## Use the CLI
 
