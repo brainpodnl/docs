@@ -30,9 +30,7 @@ New Routes use standard delivery by default and receive a `*.route.brainpod.io` 
 
 Selected pods can enable **Brainpod Edge (preview)** when creating a Route. An Edge Route receives a `*.edge.brainpod.io` hostname and uses the same routing rules, timeouts, and Brainpod login options as a standard Route. This choice is available only when the `edge_routes` feature is enabled for the pod.
 
-The delivery mode cannot be changed after creation. Edge Routes support only their generated Brainpod hostname and do not support custom domains. Create a standard Route when you need a custom domain. Existing Routes keep their current delivery mode.
-
-Brainpod Edge is a gated preview. Its availability can differ between pods while the production edge network is rolled out.
+The delivery mode cannot be changed after creation. Existing Routes keep their current delivery mode. Brainpod Edge accepts HTTP/2 and HTTP/3 connections and remains a gated preview whose availability can differ between pods.
 
 ## Protect a rule with Brainpod login
 
@@ -55,9 +53,9 @@ Authentication applies before the request is forwarded to the App. The App still
 
 ## Add custom domains
 
-Add custom domains from the standard Route editor or the pod's **Domains** page. Connect each domain with an external CNAME or with a [Brainpod-hosted DNS zone](dns-zones.md). Brainpod provisions TLS for generated and custom hostnames.
+Add custom domains from the pod's **Domains** page. Custom domains work with both standard and Brainpod Edge Routes. Connect each domain with an external CNAME or with a [Brainpod-hosted DNS zone](dns-zones.md), then deploy the draft.
 
-Custom domains are not available for Brainpod Edge Routes. See [Custom domains](../custom_domains.md) for the complete standard Route workflow.
+For an Edge Route, point the DNS-only CNAME at its assigned `*.edge.brainpod.io` hostname. After deployment, Brainpod verifies the CNAME, obtains a trusted TLS certificate, and starts serving the alias when the certificate is ready. See [Custom domains](../custom_domains.md) for the complete workflow.
 
 ## Response caching
 
@@ -82,7 +80,7 @@ Route mutations update the mutable head. Review the revision and run `brainpod d
 
 ## Next steps
 
-- [Custom domains](../custom_domains.md): Connect a domain to a standard Route
+- [Custom domains](../custom_domains.md): Connect a domain to a standard or Edge Route
 - [DNS zones](dns-zones.md): Host authoritative DNS with Brainpod
 - [Apps](apps.md): Deploy containerized applications
 - [Resources](../resources.md): Review all resource kinds
