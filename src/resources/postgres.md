@@ -56,7 +56,7 @@ Resource details show the hostname as **Internal DNS**. Prefer `${db.host}` or `
 
 ## Work in the browser console
 
-Open the PostgresDB resource and choose **Open console** to work with the deployed database in your browser. The workspace includes a schema tree for tables, views, materialized views, functions, and procedures; an SQL editor; and **Data**, **Structure**, and **Messages** result tabs.
+Open the PostgresDB resource and choose **Query database** to work with the deployed database in your browser. The workspace includes a schema tree for tables, views, materialized views, functions, and procedures; an SQL editor; and **Data**, **Structure**, and **Messages** result tabs.
 
 Opening a table prepares and runs a quoted `SELECT` query. Use the row-limit selector to request 50 to 1,000 rows. Multi-statement queries show a result switcher. Queries use the database application user and can write data when that user has permission, so review statements before running them. The connection opens with the page and closes when you leave; use **Reconnect** if the session ends.
 

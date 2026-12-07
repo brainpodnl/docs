@@ -56,7 +56,7 @@ Resource details show the hostname as **Internal DNS**. Prefer `${db.host}` or `
 
 ## Work in the browser console
 
-Open the deployed MariaDB resource and choose **Open console** to browse databases, tables, views, functions, and procedures or run SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. See [Browser database console](../database-console.md) for editing limits and connection behavior.
+Open the deployed MariaDB resource and choose **Query database** to browse databases, tables, views, functions, and procedures or run SQL. The **Data** and **Structure** views support reviewed table and row changes when the application user has permission. See [Browser database console](../database-console.md) for editing limits and connection behavior.
 
 ## Back up and restore
 
