@@ -7,7 +7,7 @@ metas:
 ---
 # Onboarding
 
-New Brainpod accounts go through a short onboarding flow before full dashboard access is enabled.
+Direct Brainpod sign-ups go through a short onboarding flow before full dashboard access is enabled. A user who signs up through a pending Tenant invitation may join that organization instead of receiving a separate personal Tenant.
 
 The flow makes sure your account is ready for usage-based billing and that your first project space (pod) is set up.
 
@@ -20,7 +20,7 @@ Onboarding has four steps:
 3. **Payment method**
 4. **Create your first pod**
 
-Brainpod creates a personal Tenant and personal billing account for you. The billing details and payment method belong to that account, and your first pod is created in the personal Tenant.
+For a direct sign-up, Brainpod creates a personal Tenant and personal billing account. The billing details and payment method belong to that account, and the first pod is created in the personal Tenant.
 
 After these steps are completed, Brainpod marks your account as onboarded and sends you to the dashboard.
 
