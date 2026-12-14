@@ -55,7 +55,7 @@ Authentication applies before the request is forwarded to the App. The App still
 
 Add custom domains from the pod's **Domains** page. Custom domains work with both standard and Brainpod Edge Routes. Connect each domain with an external CNAME or with a [Brainpod-hosted DNS zone](dns-zones.md), then deploy the draft.
 
-For an Edge Route, point the DNS-only CNAME at its assigned `*.edge.brainpod.io` hostname. After deployment, Brainpod verifies the CNAME, obtains a trusted TLS certificate, and starts serving the alias when the certificate is ready. See [Custom domains](../custom_domains.md) for the complete workflow.
+For an Edge Route, point a DNS-only CNAME at its assigned `*.edge.brainpod.io` hostname. At a zone apex, use a flattened CNAME, ALIAS, or ANAME plus the Route-specific `_brainpod` TXT record shown in the console. After deployment, Brainpod verifies DNS, obtains a trusted TLS certificate, and starts serving the alias when the certificate is ready. See [Custom domains](../custom_domains.md) for the complete workflow.
 
 ## Response caching
 
