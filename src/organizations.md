@@ -73,6 +73,19 @@ Convert your personal Tenant when it should become a regular organization:
 
 The Tenant keeps its Pods, members, billing account, and slug. After conversion it behaves like another organization: it can be left or deleted subject to the normal owner and billing restrictions. Brainpod does not automatically create a replacement personal Tenant.
 
+## Move a Pod to another Tenant
+
+You can move a Pod when you are an owner or admin of both its current Tenant and the destination Tenant:
+
+1. Open the Pod's **Settings** page.
+2. Under **Tenant**, select **Move Pod**.
+3. Choose the destination Tenant.
+4. Review the access and billing consequences, then select **Move Pod**.
+
+The Pod keeps its URL, revisions, deployed resources, and direct Pod memberships. It does not redeploy. Tenant-derived admin access from the source ends, while the destination Tenant's owners and admins gain admin access.
+
+Future usage is charged to the destination Tenant's billing account. Earlier usage remains with the account that paid for it. The destination needs an active billing account with enough limits or credits to run the Pod; otherwise Brainpod refuses the move without changing ownership or billing.
+
 ## Next steps
 
 - [Billing accounts](billing-accounts.md): Choose who pays for a Tenant and its Pods
