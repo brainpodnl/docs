@@ -11,7 +11,9 @@ Brainpod organizes application infrastructure around three concepts: pods, resou
 
 ## Pods
 
-A pod is an isolated workspace for an application environment. Resources, revisions, container images, events, and settings are scoped to a pod. Every pod belongs to one [Tenant](organizations.md), which provides organization membership and billing without changing the pod's name, URLs, or resource identifiers.
+A pod is an isolated workspace for an application environment. Resources, revisions, container images, events, and settings are scoped to a pod. Every pod belongs to one [Tenant](organizations.md), which provides organization membership and billing without changing the pod's identity, URLs, or resource identifiers.
+
+The console shows the editable Pod **Name** in navigation and billing. Brainpod also assigns a generated, permanent **Pod ID** used in URLs, CLI commands, API policies, registry image names, and other resource identifiers. View both values in the Pod's **Settings** page. Renaming the Pod changes only its displayed name.
 
 Use separate pods when workloads require independent access policies, image namespaces, or deployment histories. Assign **Read**, **Developer**, **Maintainer**, or **Admin** roles to control a person's actions in each pod. Tenant owners and admins receive pod administration access automatically. API key policies can grant access to individual pods or to all pods available to the key owner, bounded by that owner's current pod roles.
 
