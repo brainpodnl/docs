@@ -15,7 +15,7 @@ The blueprint creates the following resources in your pod:
 
 - **1 Disk**: persistent storage for your PocketBase data at `/pb_data`
 - **1 App**: PocketBase v0.40.6 running on port 8090
-- **1 Route**: a public hostname under `*.route.brainpod.io` with automatic TLS
+- **1 Edge Route**: a public hostname under `*.edge.brainpod.io` with automatic TLS
 
 ## Deploying the Blueprint
 
@@ -44,10 +44,10 @@ http://0.0.0.0:8090/_/#/pbinstal/...
 The final URL will look like:
 
 ```
-https://your-hostname.route.brainpod.io/_/#/pbinstal/...
+https://your-hostname.edge.brainpod.io/_/#/pbinstal/...
 ```
 
-Open that URL in your browser to create your superuser account. After completing the setup you have full access to the PocketBase admin UI at `https://your-hostname.route.brainpod.io/_/`.
+Open that URL in your browser to create your superuser account. After completing the setup you have full access to the PocketBase admin UI at `https://your-hostname.edge.brainpod.io/_/`.
 
 ## Next Steps
 
