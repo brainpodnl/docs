@@ -14,7 +14,7 @@ The Next.js blueprint sets up the infrastructure to run your Next.js application
 The blueprint creates the following resources in your pod:
 
 - **1 App**: configured for Next.js on port 3000, with `NODE_ENV` set to `production`
-- **1 Route**: a public hostname under `*.route.brainpod.io` with automatic TLS
+- **1 Edge Route**: a public hostname under `*.edge.brainpod.io` with automatic TLS
 
 Next.js is stateless by default, so no disk is needed. If your app writes files to disk (e.g. for uploads), add a Disk resource and mount it to your app after deploying the blueprint.
 

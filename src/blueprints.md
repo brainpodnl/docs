@@ -9,6 +9,8 @@ metas:
 
 Blueprints install a predefined set of resources on a pod's mutable head. You can review the resulting draft before deploying it.
 
+Public blueprints create Brainpod Edge Routes for new installations and require the `edge_routes` feature. Existing blueprint installations keep their current Route delivery mode.
+
 ## Software
 
 - **[WordPress](blueprints/wordpress.md)**: WordPress with MariaDB and persistent application storage
