@@ -24,6 +24,12 @@ Apps need a few key pieces of information:
 - **Image**: Your container image, either from a public registry (like `nginx:latest`) or our private registry at `registry.brainpod.io`. The private registry is pod-scoped, keeping your images secure.
 - **Environment Variables**: Configuration passed to your container at runtime. Use these for database URLs, API keys, feature flags, or anything your application reads from the environment.
 
+### Environment variable names
+
+Define each environment variable name once within an App. Names are case-sensitive, so `NODE_ENV` and `node_env` are different variables. The console marks the second and later occurrences of a repeated name before saving, and the public API rejects the resource at the repeated `env` entry.
+
+Older revisions that already contain repeated names remain readable and can be compared or deleted. Fix every duplicate before saving the App again or copying it into a reusable App template.
+
 ## What Happens When You Deploy
 
 When you deploy an app revision, we start your instances with the container image you specified and automatically restart them if they fail.
