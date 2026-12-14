@@ -13,29 +13,29 @@ Every pod comes with its own private container registry. Push images, then refer
 
 The registry is built into the platform.
 
-Images are scoped to your pod namespace:
+Images are scoped to your Pod ID namespace:
 
-`registry.brainpod.io/<podname>/...`
+`registry.brainpod.io/<pod-id>/...`
 
 When apps pull images from your pod namespace, Brainpod handles runtime authentication automatically.
 
-## Pod Name and Namespace
+## Pod ID and namespace
 
-Your registry namespace is based on your pod name (created during onboarding or later in the pod flow).
+Your registry namespace is based on the permanent Pod ID, not the editable name shown in the console. Open the Pod's **Settings** page and copy **Pod ID**.
 
-If your pod is called `production`, your namespace is:
+If the Pod ID is `friends-post`, your namespace is:
 
-`registry.brainpod.io/production/`
+`registry.brainpod.io/friends-post/`
 
-All images for that pod must use that prefix.
+All images for that Pod must use that prefix. Changing the Pod's displayed name does not change existing image paths.
 
 ## Using Images in Apps
 
 Reference images with the full registry path:
 
 ```
-registry.brainpod.io/<podname>/web:latest
-registry.brainpod.io/<podname>/api:v1.2.3
+registry.brainpod.io/<pod-id>/web:latest
+registry.brainpod.io/<pod-id>/api:v1.2.3
 ```
 
 ## Pushing Images Locally
@@ -66,7 +66,7 @@ docker login registry.brainpod.io -u api -p <your-api-key>
 Tag your image with your pod namespace:
 
 ```bash
-docker tag myapp:latest registry.brainpod.io/<podname>/myapp:latest
+docker tag myapp:latest registry.brainpod.io/<pod-id>/myapp:latest
 ```
 
 Push it:
@@ -98,7 +98,7 @@ Most CI systems work with the same Docker login flow:
 
 1. Store the API key as a CI secret
 2. Run `docker login registry.brainpod.io -u api -p $API_KEY`
-3. Build and push images to `registry.brainpod.io/<podname>/...`
+3. Build and push images to `registry.brainpod.io/<pod-id>/...`
 
 ## Next Steps
 
