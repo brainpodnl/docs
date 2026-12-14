@@ -58,6 +58,8 @@ Brainpod transfers the domain when the new revision becomes active. You do not n
 
 A domain may appear on only one Route in a revision. If the deployment reports a duplicate claim, remove it from the other Route in the same draft and deploy again.
 
+Brainpod platform domains cannot be claimed by a new Route. An existing platform domain can move only when it is already attached to a deployed Route in the same Pod and the draft removes it from that source Route. Cross-Pod moves and drafts that keep the domain on both Routes remain blocked.
+
 ## Multiple domains
 
 A Route can contain multiple custom domains. Add and connect each domain from the Domains page. All domains use the same Route rules, including any per-rule Brainpod login requirement.
