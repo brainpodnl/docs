@@ -57,6 +57,14 @@ Add custom domains from the pod's **Domains** page. Custom domains work with bot
 
 For an Edge Route, point a DNS-only CNAME at its assigned `*.edge.brainpod.io` hostname. At a zone apex, use a flattened CNAME, ALIAS, or ANAME plus the Route-specific `_brainpod` TXT record shown in the console. After deployment, Brainpod verifies DNS, obtains a trusted TLS certificate, and starts serving the alias when the certificate is ready. See [Custom domains](../custom_domains.md) for the complete workflow.
 
+## Read the visitor IP on Brainpod Edge
+
+Brainpod Edge replaces incoming `X-Real-IP` and `X-Forwarded-For` values with the IP address observed on the client connection. Caller-supplied values are not trusted. This applies to HTTP/1.1, HTTP/2, and HTTP/3 requests.
+
+Use `X-Real-IP` when the App needs the address received by Brainpod Edge. The workload gateway may append proxy hops to `X-Forwarded-For`, so parse that header as a forwarding chain. Only trust these headers on requests known to have passed through Brainpod Edge. A proxy or network address translation service in front of Edge may hide the original visitor address.
+
+An HTTP/3 connection stays tied to the address used during its handshake. A client that changes its IP address or source port reconnects before sending more requests.
+
 ## Response caching
 
 Brainpod-managed Route delivery does not store application responses in a shared CDN cache or coalesce requests around a cached response. Responses are forwarded from the application.
