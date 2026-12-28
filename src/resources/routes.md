@@ -59,7 +59,7 @@ For an Edge Route, point a DNS-only CNAME at its assigned `*.edge.brainpod.io` h
 
 ## Read the visitor IP on Brainpod Edge
 
-Brainpod Edge replaces incoming `X-Real-IP` and `X-Forwarded-For` values with the IP address observed on the client connection. Caller-supplied values are not trusted. This applies to HTTP/1.1, HTTP/2, and HTTP/3 requests.
+Brainpod Edge replaces incoming `X-Real-IP` and `X-Forwarded-For` values with the IP address observed on the client connection. If Edge has no usable peer IP, it removes both headers. This applies to HTTP/1.1, HTTP/2, and HTTP/3 requests.
 
 Use `X-Real-IP` when the App needs the address received by Brainpod Edge. The workload gateway may append proxy hops to `X-Forwarded-For`, so parse that header as a forwarding chain. Only trust these headers on requests known to have passed through Brainpod Edge. A proxy or network address translation service in front of Edge may hide the original visitor address.
 
