@@ -2,8 +2,8 @@
 order: 4
 hide_menu: false
 metas:
-  description: "Compare Brainpod blueprints for WordPress, PocketBase, Bifrost, Ghost, Forgejo, Kaneo, Next.js, Laravel, and Django deployments."
-  keywords: ["Brainpod blueprints", "WordPress", "PocketBase", "Bifrost", "Ghost", "Forgejo", "Kaneo", "Next.js", "Laravel", "Django"]
+  description: "Compare Brainpod blueprints for WordPress, PocketBase, Pocket ID, Bifrost, Ghost, Forgejo, Kaneo, Next.js, Laravel, and Django deployments."
+  keywords: ["Brainpod blueprints", "WordPress", "PocketBase", "Pocket ID", "Bifrost", "Ghost", "Forgejo", "Kaneo", "Next.js", "Laravel", "Django"]
 ---
 # Blueprints
 
@@ -13,6 +13,7 @@ Blueprints install a predefined set of resources on a pod's mutable head. You ca
 
 - **[WordPress](blueprints/wordpress.md)**: WordPress with MariaDB and persistent application storage
 - **[PocketBase](blueprints/pocketbase.md)**: PocketBase with persistent SQLite and file storage
+- **[Pocket ID](blueprints/pocket-id.md)**: Passkey-based OpenID Connect with managed PostgreSQL
 - **[Bifrost](blueprints/bifrost.md)**: AI gateway with PostgreSQL and mounted configuration
 - **[Ghost](blueprints/ghost.md)**: Publishing platform with MariaDB and persistent content storage
 - **[Forgejo](blueprints/forgejo.md)**: Git forge with PostgreSQL and repository storage
