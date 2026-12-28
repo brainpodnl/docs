@@ -26,9 +26,9 @@ Apps need a few key pieces of information:
 
 ### Environment variable names
 
-Define each environment variable name once within an App. Names are case-sensitive, so `NODE_ENV` and `node_env` are different variables. The console marks the second and later occurrences of a repeated name before saving, and the public API rejects the resource at the repeated `env` entry.
+Define each environment variable name once within an App or AppTemplate. Names are case-sensitive, so `NODE_ENV` and `node_env` are different variables. The console marks the second and later occurrences of a repeated name before saving, and the public API rejects the resource at the repeated `env` entry.
 
-Older revisions that already contain repeated names remain readable and can be compared or deleted. Fix every duplicate before saving the App again or copying it into a reusable App template.
+Older revisions that already contain repeated names remain readable and can be compared or deleted. Fix every duplicate before saving the App again. When you copy an old App into an AppTemplate for a Trigger, the form keeps the original entries so you can resolve the flagged duplicates before saving.
 
 ## What Happens When You Deploy
 
