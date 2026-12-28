@@ -43,12 +43,14 @@ During onboarding, payment setup can show different states:
 
 ## Creating Your First Pod
 
-In the final step, you create your first pod, optionally from a blueprint.
+In the final step, you create your first pod, optionally from a blueprint. The name you enter is the editable label shown in the console.
 
-Your pod name is important because it is used in:
-- pod URLs,
-- registry image paths (`registry.brainpod.io/<podname>/...`),
+Brainpod also generates a permanent **Pod ID**. The Pod ID is used in:
+- pod URLs and CLI commands,
+- registry image paths (`registry.brainpod.io/<pod-id>/...`),
 - and API key policies that target pod resources.
+
+Open the Pod's **Settings** page to view its Pod ID. Changing the displayed name does not change the ID or any of these addresses.
 
 After creating your first pod, Brainpod shows a quick reminder with links to registry documentation.
 
