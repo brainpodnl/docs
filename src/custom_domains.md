@@ -16,12 +16,12 @@ Brainpod provisions and renews TLS certificates for both generated hostnames and
 1. Open **Domains** in the pod.
 2. Select **Add domain**.
 3. Enter the domain and select the Route that should serve it.
-4. Choose **External DNS** or **Brainpod DNS**.
+4. For standard delivery, choose **External DNS** or **Brainpod DNS**. For an Edge Route, use the DNS records shown under **Connect to Brainpod Edge**.
 5. Review the connection details and add the change to the draft.
 6. Complete the DNS instructions shown on the Domains page.
 7. Deploy the draft.
 
-For a standard Route, DNS and certificate preparation can finish before deployment. For an Edge Route, CNAME verification and certificate issuance start after deployment. Traffic starts after the DNS and TLS states are ready and a deployed Route contains the domain.
+For a standard Route, DNS and certificate preparation can finish before deployment. For an Edge Route, DNS verification and certificate issuance start after deployment. Traffic starts after the DNS and TLS states are ready and a deployed Route contains the domain.
 
 ## Connect with external DNS
 
@@ -33,7 +33,9 @@ www.example.com.  CNAME  <generated-route-hostname>.
 
 Use the exact target shown on the Domains page: `*.route.brainpod.io` for standard delivery or `*.edge.brainpod.io` for Brainpod Edge. Enter only the hostname, without `https://` or a path. Remove conflicting A, AAAA, CNAME, forwarding, or redirect records at that exact name. Keep unrelated records, especially mail and verification records.
 
-Some providers proxy CNAME traffic by default. Disable that proxy while Brainpod verifies DNS and provisions HTTPS.
+Some providers proxy CNAME traffic by default. For Edge Routes, leave DNS proxying off. At a subdomain that is not itself a DNS zone apex, use a direct CNAME rather than a flattened record. No TXT record is needed.
+
+### Connect an Edge Route at the zone apex
 
 At a zone apex such as `example.com`, use your provider's flattened CNAME, ALIAS, or ANAME record and point it at the assigned `*.edge.brainpod.io` hostname. Also add the Route-specific TXT record shown on the Domains page:
 
@@ -43,11 +45,11 @@ _brainpod.example.com.  TXT  "<generated-edge-route-hostname>"
 
 Use the assigned hostname as the TXT value without a trailing dot. Brainpod verifies both records: the custom domain must resolve to at least one IPv4 or IPv6 address, and every returned address must also belong to the assigned Edge hostname. Keep both records in place so Brainpod can reverify the domain after DNS changes.
 
-Flattened DNS verification applies to Edge Routes. For a standard Route at the zone apex, use a subdomain or choose Brainpod DNS.
+Brainpod DNS does not support flattened CNAME, ALIAS, or ANAME records. If Brainpod hosts the zone, connect a subdomain with a DNS-only CNAME or move DNS to a provider that supports flattening. A DNS-only CNAME can also be added manually to a Brainpod-hosted zone for an Edge subdomain.
 
 ## Connect with Brainpod DNS
 
-Brainpod DNS hosts the complete zone and can connect both root domains and subdomains. The add-domain flow scans common existing records, lets you review them, and shows the pod-specific nameservers to configure.
+Brainpod DNS hosts the complete zone and can connect both root domains and subdomains to standard Routes. The add-domain flow scans common existing records, lets you review them, and shows the pod-specific nameservers to configure.
 
 Because Brainpod becomes authoritative for the zone, include every record that must keep working after the delegation changes. Disable DNSSEC and let the DS record expire before switching nameservers.
 
@@ -66,7 +68,7 @@ Each domain receives its own status and TLS certificate. A domain may use extern
 - **Missing mail or service records**: add the records to the DnsZone and deploy before changing nameservers.
 - **Waiting for HTTPS**: confirm that the draft containing the domain is deployed. Edge certificate issuance starts only after deployment.
 - **HTTPS ready, traffic waiting**: deploy the draft that contains the domain and Route.
-- **External DNS at the root fails**: for an Edge Route, confirm the flattened CNAME, ALIAS, or ANAME target and the `_brainpod` TXT value shown on the Domains page. Otherwise use a subdomain or Brainpod DNS.
+- **External DNS at the root fails**: for an Edge Route, confirm the flattened CNAME, ALIAS, or ANAME target and the `_brainpod` TXT value shown on the Domains page. If Brainpod hosts the zone, use a subdomain for the Edge Route or move DNS to a provider that supports flattening.
 
 ## Next steps
 
