@@ -112,6 +112,9 @@ The same pattern applies to almost everything in Brainpod:
 **How do I update my app?**
 Update the image in the app draft and deploy a new revision.
 
+**What if my app does not become ready?**
+Open the Pod dashboard to check its status, events, and logs. If the agent feature is enabled, a workload that repeatedly crashes or stays unready for three minutes can show **Ask the agent to debug**. If you dismiss the offer while the same workload is still failing, use **Debug with agent** in the toolbar to reopen it. The agent can explain the failure and write a fix into a draft. Review and deploy that draft yourself to apply the fix.
+
 **Can I roll back a deployment?**
 Yes. Every deployment creates a revision you can restore.
 
