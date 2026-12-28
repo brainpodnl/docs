@@ -21,7 +21,7 @@ The target Pod needs the `edge_routes` feature. Choose an installation name of a
 - One Brainpod Edge Route protected by Brainpod login
 - One generated encryption Secret referenced by the App
 
-The blueprint configures the database connection and public application URL from resource variables. The Edge Route hostname becomes both the OpenID Connect issuer and the passkey origin.
+The blueprint configures the database connection and public application URL from resource variables. The template sets `APP_URL` to the generated Route's HTTPS URL. Use that URL for setup and sign-in. Adding a custom domain to the Route alone does not change the URL configured in Pocket ID.
 
 ## Deploy and create the first administrator
 
@@ -32,17 +32,18 @@ The blueprint configures the database connection and public application URL from
 5. Open `/signup/setup` on the generated HTTPS Route and sign in to Brainpod as a Pod member.
 6. Create the first Pocket ID administrator and enroll that administrator's passkey.
 
-Keep Brainpod login enabled until the first administrator and passkey are ready. If OIDC clients or users outside the Pod need access, remove **Require Brainpod login** from the Route rule and redeploy. Keep the hostname unchanged and verify administrator sign-in and OIDC discovery after the change.
+Keep Brainpod login enabled until the first administrator and passkey are ready. The Route protects external requests; workloads in the same Pod can reach Pocket ID directly. Install in a Pod whose workloads you trust during setup and recovery.
+
+If OIDC clients or users outside the Pod need access, change the Route rule's **Access** to **Public** and redeploy. Keep the same HTTPS hostname for the issuer and passkeys. Verify administrator sign-in and OIDC discovery after the change.
 
 ## Back up and restore Pocket ID
 
 Back up the managed PostgreSQL database to retain Pocket ID data and uploads. Preserve the original generated encryption Secret: a restored database needs the same key to read encrypted data and signing keys.
 
-Before replacing or restoring the database, enable Brainpod login on the Route and deploy that protection. Keep it enabled until a recovered administrator can sign in with an enrolled passkey. If the restored database is empty, repeat the first-administrator setup before making the Route public.
+Before replacing or restoring the database, set the Route rule's **Access** to **Require Brainpod login**, deploy, and confirm the Route asks you to sign in. Keep it protected until a recovered administrator can sign in with an enrolled passkey. If the restored database is empty, repeat the first-administrator setup before making the Route public.
 
 ## Next steps
 
 - [Routes](../resources/routes.md): Manage Brainpod login and the public hostname
 - [PostgresDB](../resources/postgres.md): Back up and operate the managed database
-- [Custom domains](../custom_domains.md): Attach a stable issuer domain
 - [Blueprints](../blueprints.md): Browse other available blueprints
