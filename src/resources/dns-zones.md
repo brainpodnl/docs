@@ -7,13 +7,15 @@ metas:
 ---
 # DNS zones
 
-Brainpod DNS hosts a domain's authoritative DNS zone and connects Route domains without requiring a CNAME, CNAME flattening, or an ALIAS record. This makes it suitable for root domains such as `example.com`.
+Brainpod DNS hosts a domain's authoritative DNS zone and connects standard Route domains without requiring a CNAME, CNAME flattening, or an ALIAS record. This makes it suitable for root domains such as `example.com`.
 
 Hosting a zone moves responsibility for every record under that domain to Brainpod, including website, email, verification, and certificate records. Review the complete record set before changing nameservers.
 
 Brainpod DNS is feature-gated. The option appears only when the `resource_dnszone` feature is enabled for the pod owner.
 
 ## Add a domain with Brainpod DNS
+
+Use this procedure for standard delivery. For Edge delivery, follow the [Edge DNS instructions](../custom_domains.md#connect-an-edge-route-at-the-zone-apex). You can add a direct CNAME for an Edge subdomain in a hosted zone, but Brainpod DNS cannot flatten an alias at the zone apex.
 
 1. Open **Domains** in the pod.
 2. Select **Add domain** and choose the Route that should serve it.
@@ -42,7 +44,7 @@ Review records for:
 
 Names that are missing when you switch nameservers stop resolving until you add them to the DnsZone and deploy. Supported record types are A, AAAA, CNAME, MX, TXT, CAA, and SRV.
 
-Brainpod owns the address record for each Route domain covered by the zone. Do not add an A, AAAA, or CNAME record with the same name as a Route domain.
+For a standard Route connected through Brainpod DNS, Brainpod manages the address record. Do not add a competing A, AAAA, or CNAME record at that name. For an Edge subdomain in a hosted zone, add the CNAME shown on the Domains page in the DnsZone and deploy the draft.
 
 ## Disable DNSSEC before delegation
 
@@ -64,7 +66,7 @@ A removed or detached zone keeps serving its last deployed records while the dom
 
 ## Use external DNS instead
 
-Choose **External DNS** when you want to keep the zone at its current provider. Add the CNAME shown on the Domains page. Root domains require a provider that supports CNAME flattening or an equivalent external-target ALIAS feature.
+Choose **External DNS** when you want to keep the zone at its current provider. Add the CNAME shown on the Domains page. For a zone apex, see the [setup for your Route's delivery mode](../custom_domains.md#connect-with-external-dns).
 
 A domain inside a Brainpod DNS zone owned by another pod also uses an external CNAME. Add that record to the owning pod's DnsZone.
 
